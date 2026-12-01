@@ -4,9 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WILLGROW Language School</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
 :root{
   --red:#E8000D;--rdim:rgba(232,0,13,.08);
   --grn:#7DC12A;--gdim:rgba(125,193,42,.1);
@@ -17,7 +20,7 @@
   --line:#d0d0d0;--bg:#EFEFEF;--surf:#fff;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Pretendard',sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 
 /* LOGIN */
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1a1a1a}
@@ -584,7 +587,7 @@ input[type=checkbox]{accent-color:var(--grn2)}
 </style>
 <style id="wg-theme-make">
 /* ═══ WILLGROW ADMIN — Figma Make 디자인 시스템 적용 ═══ */
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+/* Pretendard 는 <head> 의 <link> 로 불러옵니다 */
 :root{
   --brand:#D02B2B; --brand-light:#FBE9E9; --brand-hover:#B82424;
   --bg:#F7F8FA; --surf:#fff; --line:#E4E7EB; --line2:#F0F2F5;
@@ -594,7 +597,7 @@ input[type=checkbox]{accent-color:var(--grn2)}
   --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:8px;
   --sh:0 1px 4px rgba(0,0,0,.04); --sh2:0 8px 32px rgba(208,43,43,.12);
 }
-body,.app.on{background:var(--bg);font-family:'Pretendard',system-ui,-apple-system,sans-serif;color:var(--ink)}
+body,.app.on{background:var(--bg);font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:var(--ink)}
 /* 상단 바 */
 .hdr{height:56px;box-shadow:none;border-bottom:1px solid var(--line)}
 .hdr-logo{padding:0 14px 0 24px!important;gap:10px}
@@ -855,11 +858,11 @@ input:focus,select:focus,textarea:focus,.fm-inp:focus{background:#fff!important;
   <!-- 로그인 전 -->
   <div id="home-before-login" style="text-align:center;padding:40px 24px;width:100%">
     <img style="height:64px;margin-bottom:40px;display:block;margin-left:auto;margin-right:auto" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAr4AAAC+CAMAAADkxvxuAAAAY1BMVEVMaXHmABrmABrmABrmABrmABrmABrmABrmABrmABrmABrmABrmABrmABrmABrmABqOwx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx+Owx/mABqOwx/kCInHAAAAH3RSTlMA4BDwoCBgwECAMNBwULCQQMCA8BBg0CAwoOCQULBwg0c0GAAAAAlwSFlzAAAuIwAALiMBeKU/dgAAFn9JREFUeJztnet6ozgMhiEEAjm2adpu2+mQ+7/KfYIh+CDJsiFtnNH3a6fr2BxeCVk+Zb+g96+380XPf0+/0bxIFK/35/OoLwFYlJJeX866Pv+TtydKRl9nSy/CrygVvdr0Cr+iZPSfS+/5/CbvT5SEniF8z0d5eaIEBDrf8/lF3p0oAX3A+J7/yMsT3b8+EXy/5N2J7l8IvedneXeiuxcS+p7Pn/LuRHevJwzfs7w70d0L9b6S+RUlIIl9RQnrTTIPonTlzNfpJXlf0V1rcbhc3bskHkQpqsm7i4aH3V7llYruWnlbXy7v/QWgVzpuovvWrm1X3QX+cel9eZeXJ7prrdq23XUX6MxXl9nqojtX2bZtWyy6i3wy44c38b2iO9fygm8fPmSnrxHgT+m1ie5di6LDt13213l6/b4MYDx/SL5XdP+q2tbkVyRKR/mAb7tayGsTpaW6HVVU8vJESWnf6lr9KwCv623TrJSWTdPs6vIOrgrR6en1ePx47nQ8/n2SbOagsrVULHfqRdbN6h4ucH6V1WFl33Wnzb7Z3R3ET8dnYDD07eM1hZzmFnzO/dP2/jovvNFsQzRwuJaqsSIQ4Wh9/NsOai9I60OO1a2ULysKYep59SpWq9Wh2a2nXmqWvf/9hqdRqbzml98LU5fL4Cf3FtkQDTTXrBao2lN11bbeWICqf3yND4Jv2XjY7bXZogQz8B0v9rCb0hl+pdgdCPb4YJIfn4Ex+FkT1V98J/W4fJmuvG195lPxqn8IfOslcbO2NhVMXgi+F+2Renw6HaH5U4C+n8iaqHuegR+q+svHe0E9G/rJdGh6zIfy/ZoHegB813C8i6s4QC44FN8LJeFhBBvei54pgJ2+ja7J/JB0do+P4ntL1t2hSZsP5ft120we30WI5x3UABVF4Nu2K1+YZ+lvALwXfRMhRDw/XaBF80N1zRQ/lPmQdfcIkOZD3Zvue1LHd0uFgKhmw7dtlwEhxH/YokNC+D6K0fzsVJkdVYbqSvT8UIhRdfcfS6p/Sfl+IzBKG98yNG7oNSO+bUFioOsYDu8lk4ZmISh+qK/Cyv/E0dek8UOZz55RNXGJlO8vwcpspYDvLsr1zowvd0rJCd6l1q8XbHrgDfnZE1Vf+eF+4U1dPQ7xxgnfbz7slPGNB25efNsNI4D4LzDq1fWB1HkzfijDWLJKHbCqNQBQ89mx7ythfGP6bL1mxpfB7+sEes/nZ/ggKIof6BY7cfihnoXGD/EGCqxq7TfoKydCQus3yeK7oL5vPs2Nr5df4GyRIL3B/Mbwoz03NMIggjL9402ZD5JYMH6C5B2pai2LSxXfBZXX9mp2fKlYcwZ6MX6p9CiHHyTCoIa8DOQI80Hep/ELpNNw4NeaKr5TfO8t8CUzrdPpxfjlf2YHcfhh10olKEDXajlW0Hyo4XA73EkU3wlxb3sbfIl5BvgGtSECt+Wg+AHZ4PAT8PEmQAdNY8koQ/h+B5I08aXyghzdAl/0BqbkHHSB+Ydb8BMQEhDmA82JdIYjIPMhsmZOXzNJfCmfw9It8MWCzVPEUBssKP8byI/jWAF+Qj7elPkA4ZTzjAHzIe7IZSRFfMm5gizdBF9koBY71ilc4M4yBD+APTk3CTyJkI83BZv7PNwXB5gY4fvdRF+K+E7rtrW3whce6Ae254oWtBv+/PyEfLxJ83FKA4/YeRNE4A0gkiC+VFqHqdvgCyXPTjMFvkrQ/J25+Qn6eJPF7cgA+mo65kO8BuBrkh6+00OHW+ELzbKdL3ToBMyfnJufoI83bT5WYA12uO1Xgb9dKDhLD18iqc3WjfB13cM8ObNRUPaMGMCx0ARv0XoWxFxFeIojYT5W1WBUYpkP8WmFusbJ4UsuMhiU75uqVto1zd5xEEH41qO2e9L1u/1oxiyzz4/j00WvR86UNGD9BfHGOfxYTi3s443WClSNXKdZK+7LwZ5xcvj6Byyg5Zhl3aw08oLwNUotKCftPGGv830xVmSeXr0EQ+53Vn64lXmrdapGajaqJUbBQeNJDV+v8yXWn62b4Tsbj2+WrQkHbMeRHhpf/jpX8eQDOMz9GskQDj/EXEV0dQ9OvP5S0avU68WdE2w8qeHrcb4rz+LJctsRPAVfKtiz+jboeZBK3+A0hj90ruIb+MmM/AR+vOmKjc4bepFaxUTgDRtPYvh60g70CkWl8lBMw5cwIat9Mu2ALqLwDNMByYf5+CE+bsTSStx8GPvh6DXjkwEQ40kMXzLnW3DXrVfQAAMfXzxAM83iRNKLb6RzIrGHzpLk8MMKUfG0DrX4E696zCsQ+bUxo4HfB2I8ieFLzfJl0wuLjy+emzTxpeZJ0keLkDtIAeUJfq5lWLMg8Y8bua7djx05TWWIufDAG5t8nxa+VMdtIr0h+KIkmONuFIT0Bvdk/ACBPxM/uBnQu0Lgvxs8K7kkfHj3+GwAbOlTWvhSEyUDNwxxFIAv+piNm6BiB3z3BiXwIL5eUPQwEz/4x82zpxNuPuq1eOYIqkK4c0I3pEwLX2KyDrq0lasAfNEI0bgJYrIONPfG1F/8x1D0QHRp1/RzV1L84EG9b0NT3K+ooRxfwoh+rKx1p1CNptDq+ZBMwxd/APnk4w/mCB6MmyA6YPTme52I8AHaOAofTVnSl6xfOA4Zyk8vwnwWnGz9mqwDN56k8A0dkwlSAL7oN9Z4yziAUO7WFjFgB8XNU/kpyazrlN2kt5yh0iUZAOHGkxS+wWnBEPHxxV+z8ZwnOV+Kfij4nYMf/PH6nC9lPjlrnkpJOAXCeJLCF38JMxzcwceX5yZw9+mPfDMy7QYu2pyBH7T/5Xe+lPnsOAtrl0R0ThhPUvjiAdwMB3+x8V34utlKeOfLnekACU9cvIRdf1vfkJ/xqaDmsyf3Ch5UotdIGU9S+KLt05uE8MTGl0h/6FPd8P0kmUev4GljsDjBD2uSaYneF8f5kp1HTvO4a6J2QHwMfDlzHXxi4kvtyWqMDaFTx3ixA+W+4dgZ54e1ODB8zMDUHKtgQFHn6aSEL554mDpkkXHxrZfUSzI+Aii+2H6RtvDgGcaX9Y2OETMym2G5CiRy+9mU8MWDsznOvEWf/uoq3+lFRgcSzRz4RtyuQvFF5qpN3HoIE/dEbFaIEi7yPL7HwJffPq65l2oG+k5AaA2IAfwGP7puYj608TwEvv5j+Biae6H8dHzR8APz37/Aj66bmA9tPA+B7yxn3E7H14zAfwHfX+DH0A3Mx2M8gu+gyfhaV/EL+P4CP4ZuYD4e43n84KGG5cwOnoyvlf6Yjm945+/n+TE1u/n4jOfxu27c9qbiaw+doPjSM9U5NeC5ix/nx9Ts5uNbgvD4iTNuexPxdYamwj/9lvBRY9wAZucnyPnObj5eKB5/2ILb3kR8ndWfKL6c6ZJZxLBFp5n5CXO+s5uPdzjqMQaNqWFNbnvT8HWHrdEpC9BqCUj4pAkC38k7d5sKHs7kbV6b+waAlPxMJIUvPimF+BG3vUn4Al5q8pQdfL8d6le8Y3Jn48cWz3wq3ia3fuN5/AmT3Pam4At5f3y+7m0mTPb6YX4cccwnp4/8HjR3LhVtiH93k/DF1/IR09W57cXjW4Ct46ErL3rAJ5yB09Wv+ll+HHHMp6LPfR3EMJ4HWSxEZH657UXju0GyOyh+vMzvJ/pzOnXB5IfjfqMm8vnNJ+cV4xDxKEs18SfNbS8WX7TbiC9Wo92nErFFjydxzOTH737jBjP95lPxinGMJ62F8vhkW/zn3B/E4bvEE6Nfk9wv7nzP8PnGVzH58bvfyFnUPvPJecVY87AeZpsSdMEFt70ofKl1NMQ2JZ8eAqm8hX+1BpMfn/uNnUniM58qqFhkW3eJL+ExCswNctuL875Uxhkn0LvigtoZGFwnr4sJhs/9Ri9hoc0nDywWd6vJbdG3QRwht704fCn3S23Rh23uq3QiQgdwiz5TtF+9gsEsFiw6q3D1qrSV8bY+SGyDVMpikRq4pSO7bsSwKnmQPMUvucEkI+1G+9Udr9iErTMou9CsgnqZTON5pO2pYf/Lbc9zshDqUvC+G30kIc4vvb06Z8YPxc+KV2zKvkXUW9KsgnK/TON5qMMBwAwstz3fSmPMVxDulz6TEIthPSfQc4acKX60kHYGfmAxjyeKOUjDVGpHs9CHEhZA/oHbng9f9MrxLs47yeH5DYpiT0TO4cxeZs87rGUGfmDh5mNYBW4+XON5tIOxcufGue1593nA3jVx5b5Trj4cV/pKddrO7LUaOD+GsU3nBxFmPpZVYI+UbTyPdyxhfjBDCG57Xnwj3K//TNjnVy0F/PTlPcCbM2CXEfxYtz2ZH0SY+VhWgT1S9q5J8+DbUCpZ7eVkHWMFnAnRxXgm7BajMhxfrkvRxTnn9fP7eNEHpyx7oRzGj2Vq2OuYvGMn/KycJwWbD29TNer6w/AlxfxckdJqmGkvogh8Wef6mfJEv8HibjCF8ePcNczP9O2S4WflfKdgHHibquG/v2d8if1JQxSBb4z7JSY+ROiFOdMdnZ3H5GeGLQ+hZwUwBZkP3/kmiC9rqqhfMfii7hd3F+T4WbB4E907gSnG+flBBT1OoJMA8cB3viniy1xP5VEMvqj7Jd63v/fGF7ffht7P/PygAswH7J275hNiPCniO0v4EIUvWoZ44fOFDwGhw4/xg8t9VmCGxgUixHhSxJeats5WFL74oB+xHwJ9wnaA2PubYDd0A35wOc8KSY3a5hNkPEniy1rp4lEUvnghYuiYnvrAF3tf4F4/wg8h+1kh6XGbiCDjSRPfGbJncfji7pfYzsgziYEpfs4Mu6Nb8EPIelbouJRlPkHGkyi+03eTicOXeR6sJWLdBVvcEzE0xfEzl/O1nyg6NmkiEbavT6r4TuY3El980I9anEDO/GXpzbu8CFAUP3M5X8t8CPM2zCdsU7Vk8Z3KbyS+eLPkpI3XifHDdwy9pq3dhh9S+qeKsG6dicBN1dLFd2L/LRZf3P2S8wSmxb/hca+Sbmu34YeU9qxI49bMJ9B4EsY32005SSwWX9z90hMF3ifkzwIG20zdnh9ao/mQ6z5HKEKNJ2V8sxI9xdmvaHzxpDM9U+BEr73A9cLejt3VzfmhdTUfz3TYq/mEGk/S+E5JoEXjiy9R8PXZ/0QFEHFhb6+b8+PRYD6eRfcDFcHGkzi+2Zq3IaireHzxW/B12k/U0nlYL4FDbbZuzY9Hvfl41yL0bzHYeFLHN8uqqBkQS+d9svEl3K/38T8FRsDHKa43+wF+fFLmw9wlPdx40sc3AuC8AV4TH1/8HhjP37uYTZO7FC5cN+bHp858GAvBVqyrRC4bUEL4ZlkVEEIUS+cYik58fIl1vBzv9Ye1Kuj8cpwB3kB+Zne+ynyYG/VGbKr2GPhmWXlgueDNAWY3DF8840ydUjDq/cvrgr/pXaQCtOfzw7v6MJVMLFdRm6qtV4gOUBNRWrPao8W6lS3tgzeHivIuFXYBQNk9erFc//XfFx4Fv3y8Tg15NdU35YdTL6vaOnpHywdSvV0CDG9WTXWTVzNJpz/HZ9sLvzx/vfq34AuT8JOY6nrXL7C/rJe/72t/f3r62y2UP/55mjA+IRKJRCKRSCQSiUQikUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEolEIpFIJBKJRCKRSCQSiUQikUgkEolEIpFIJBKJRCKRSDSLFrum2+J23xDHU99a60ptLVnPczKv2o6Ycz8LtakluYWw6G5VLrVDAvPxjJ3u3/Odk0uq1q9hsw0iuAF3UlebwdfegtrpBHlF/Vp0l1pbJ1xuBnbi8S1rSq5HdM7IKpBm1VeiMY8JmIJvabacr/Ffi+5RNr0jvza+DS2HE0ysc9k2gANurodg5Fvn51H4ujdfCb4pqexfYHFxawM66vptfEkmDSjD8IVPenf4XRvnyG7WVmvqv8djLlTpzfXfFYDvwj0Upj/gTfBNQ4qdjfocL6pCc0E/hO9w2M9y15FTDwcNbcxitqMs1mZrvpYbAN++dHfQ4boptKsTfNNQx0p+9XTq1Gp1xt3P4LtQ1Gy0fv9WlTPOyR6+Em0+eMzrQZjx+KqqdmYTyogE3yRkM7oaAYvHF+26bVx8FVNmqKAccq7/ScUCxbbMsrIqjBaj8VXHro7niO26f3efHsE3DVlvUDkkGF80mbBsuSkKzTgGdVzmVqDrnIeqgB4ChrUe4zix7zVGHnt6cOzrMDreseCbhjatEUdWGs42vqgm4WvbT6fSbrsjcTw3W0UcvXu2qVQ90NUlJlgrO+it45/H9/GkXmlxqLvhpz4JoF4bG9/VZHwdTgqzyp19Leqy19p/I2Ur7V//fPDweFoY6Sil/nTyMHzRE4edkhx8c7PtQ1dKizAWGnkWlbnZxnL8qSqoRojHokMMMoQk0nVLSS6/w9n6bHw39qtGDxkuEHztVhbWXzvsjWOn92NNJr6lgeSQS6kzs1+nftnn7FZVna2HL4+6e8E3FS2sEdvrx5SNr/OqQxJnVuZOr2Cs0r2UrkQ31rLKDXwVeNrA9PhbB9/M/fQUC60WwTcF1fvx7S3H/GsYvjqAIfgeNJ83qM8zWC0Y4cnOrnX4Hwq80votgq/z6Rk6sYJvUqq3l4hwpzmtko1vaeCTBeKrft0uNfz7b7qdcjZgqml8x7Kq/m0G4pst9kYlqxKpRXSHclO4Xb+mS502bHxry1UaX3ZAVpashyrv5xovhhmMekARgK/eqcuutqDFvvbVj1M197VVveB716J8ZCC+hkttXCdLaJyycw1kjVz0cKHGIPIWw7ePZwfy1EhwMV6WMzWtnyi/1VhdLATfBDQPvi6sYfiCU85yY1Zw3tpjG13InI+tjVT2gbOKlNUwdR9aGwUXzpenW3Rx6CyoFnwT0Iz4umkBPr7Zzpm4uDRTEV2EakxB67Dcj6211v9q202zbfo4pABG3ZzoQ5fgm4Lc93aZH7tsmuqyJIKLrzvoFopvtqj0FICe/lBSoYLmkFU2dzu2puHrzkHfZW5BwfeRBLyuIHzdZQ0h+F6C1EotFz1sAWhU+kCrUSUMyrE1PaS1+C2GMYx/Ht/H1QR83Z/SibOY9XMqPL523pQ3Xuqt6aUXejS9Aue1I/he0iVNs5OuW2IClpUPa2w8Wjj03ADfITus/tXTWeqtWeUPKhrJlxqCWNetK2rOOBZ8/xW5aV8evpVn6edVpVZlfqiqnsyrFaD5sNrCDys4TiS6Mr0VfBORvUg91FPuWmQFhadOul1NCiInu7Y0W2M8bD++NdSy6J41Fd+mdeYs1Lrz7KpZ6X+pY/C1+V2aF8DBF5Pgm7Cm4rv3FMOqCcU322oJhUIbgnMzD9hwdSfkSgTfNDUVXzdvZmo2fLPFdhiR2Lrz27Q/kDkxCR4eS2tsBSYT364Ysb0dsxpeya5vBU4O1v4Qim/3BLqsSznEN85aUVFq4nHnTpe0NCu+kKbg260LsReKSuIsIR2wIJFHE5B4MHXX+GLjg4JvKuLEvkRPSC1hv/aLkBhk6fwZeDpz4RtQEMOXvzuw6HfFwZcsYrg2fklXd4SvKBUJvoJvwlJpI2zEVtuxRPAV3Z84e+QIvqI7VYev27UaFHhQClrPHXfdgmxMdF/yjH79YPJI8BUFS/AVfBOW4Cv4Jqx/Gl90M0FsdppIhKjr0oWfbVliXcHogg+rLMv+B4raZ1t6KHCqAAAAAElFTkSuQmCC" alt="WILLGROW">
-    <div style="font-family:'Noto Sans KR',sans-serif;font-weight:900;line-height:1.25;margin-bottom:14px">
+    <div style="font-family:'Noto Sans KR','Pretendard','Malgun Gothic',sans-serif;font-weight:900;line-height:1.25;margin-bottom:14px">
       <span style="font-size:48px;color:#7DC12A">자라는 영어,</span><br>
       <span style="font-size:48px;color:#111">잘하는 영어</span>
     </div>
-    <div style="font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:15px;color:#888;margin-bottom:48px;letter-spacing:.3px">거제캠퍼스</div>
+    <div style="font-family:'Noto Sans KR','Pretendard','Malgun Gothic',sans-serif;font-weight:900;font-size:15px;color:#888;margin-bottom:48px;letter-spacing:.3px">거제캠퍼스</div>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
       <button onclick="doLoginAs('teacher')" style="padding:13px 40px;background:#f9f9f9;color:#111;border:1.5px solid #d0d0d0;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.3px">선생님 로그인</button>
       <button onclick="doLoginAs('director')" style="padding:13px 40px;background:#E8000D;color:#fff;border:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.3px">원장님 로그인</button>
@@ -1094,6 +1097,13 @@ input:focus,select:focus,textarea:focus,.fm-inp:focus{background:#fff!important;
       </div>
     </div>
     <!-- 반 선택 버튼 -->
+    <div id="consult-archive" style="margin-bottom:14px"></div>
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
+      <input id="consult-search" type="text" placeholder="학생 이름으로 지난 상담 찾기"
+        oninput="renderConsultSearch()" style="font-size:13px;padding:8px 12px;border:2px solid var(--line);font-family:inherit;min-width:240px">
+      <span style="font-size:12px;color:var(--ink3)">모든 달에서 찾습니다</span>
+    </div>
+    <div id="consult-search-result" style="margin-bottom:14px"></div>
     <div id="consult-cls-btns" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"></div>
     <!-- 진행 요약 -->
     <div id="consult-summary" style="display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap"></div>
@@ -1144,7 +1154,9 @@ input:focus,select:focus,textarea:focus,.fm-inp:focus{background:#fff!important;
     <div id="sub-class-list">
       <div class="pg-hd">
         <div class="pg-title">반관리</div>
+        <span id="classlist-count" style="font-size:13px;font-weight:700;color:var(--ink3)"></span>
         <div class="pg-actions">
+          <button class="btn bgh bsm" id="show-past-classes-btn" onclick="togglePastClasses()">지난 반 보기</button>
           <button class="btn br bsm" onclick="openClassModal()">+ 반 개설</button>
         </div>
       </div>
@@ -3284,6 +3296,13 @@ function gBucketRW(cid, month){
   if(!gradeData[cid][m]) gradeData[cid][m]={};
   return gradeData[cid][m];
 }
+/* 이 반에 성적이 들어 있는 달 목록 (오래된 순) */
+function gradeMonthsFor(cid){
+  const bucket=gradeData[cid]||{};
+  return Object.keys(bucket).filter(m=>_isMonthKey(m))
+    .filter(m=>Object.values(bucket[m]||{}).some(g=>g&&Object.values(g).some(v=>v!==''&&v!==0&&v!=null)))
+    .sort();
+}
 /* 그 달에 점수가 하나라도 입력된 학생 수 */
 function gradeFilledCount(cid, month){
   const b=gBucket(cid, month);
@@ -3963,12 +3982,36 @@ function renderDeletedClasses(){
 }
 
 let currentClassId=null;
+/* ── 강의기간이 끝난 반은 목록에서 감춥니다 (삭제하지 않습니다) ── */
+let showPastClasses=false;
+function isPastClass(c){
+  const today=new Date().toISOString().slice(0,10);
+  return !!(c.endDate && c.endDate < today);
+}
+function togglePastClasses(){
+  showPastClasses=!showPastClasses;
+  const b=document.getElementById('show-past-classes-btn');
+  if(b) b.textContent = showPastClasses ? '진행중 반만' : '지난 반 보기';
+  renderClassList();
+}
 function renderClassList(){
   const tbody=document.getElementById('classlist-tbody');
   if(!tbody)return;
-  const sorted=sortedOpenedClasses();
-  tbody.innerHTML=sorted.length?sorted.map(c=>`<tr>
-    <td><b style="cursor:pointer;color:var(--red)" onclick="openClassStudentManage('${c.id}')">${c.name}</b></td>
+  const all=sortedOpenedClasses();
+  const past=all.filter(isPastClass);
+  const sorted=showPastClasses?all:all.filter(c=>!isPastClass(c));
+  const lbl=document.getElementById('classlist-count');
+  if(lbl) lbl.textContent = showPastClasses
+      ? '전체 '+all.length+'개 반 (지난 반 '+past.length+'개 포함)'
+      : '진행중 '+sorted.length+'개 반'+(past.length?' · 지난 반 '+past.length+'개는 숨김':'');
+  if(!sorted.length){
+    tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--ink3)">'
+      + (past.length&&!showPastClasses ? '진행중인 반이 없어요. 지난 반 '+past.length+'개는 <b>지난 반 보기</b>에서 볼 수 있어요.' : '개설된 반이 없어요.')
+      + '</td></tr>';
+    return;
+  }
+  tbody.innerHTML=sorted.map(c=>`<tr${isPastClass(c)?' style="background:#fafafa"':''}>
+    <td><b style="cursor:pointer;color:var(--red)" onclick="openClassStudentManage('${c.id}')">${c.name}</b>${isPastClass(c)?' <span style="font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;padding:2px 7px;border-radius:999px;white-space:nowrap">종료</span>':''}</td>
     <td>${c.teacher||'-'}</td>
     <td>${c.lectureName||'-'}</td>
     <td>${c.startDate||'?'} ~ ${c.endDate||'?'}</td>
@@ -3976,9 +4019,25 @@ function renderClassList(){
     <td>
       <button class="btn bgh bsm" onclick="openClassStudentManage('${c.id}')">학생 관리</button>
       <button class="btn bgh bsm" style="margin-left:4px" onclick="openClassModal('${c.id}')">수정</button>
+      <button class="btn bsm" style="background:var(--gdim);border:1.5px solid var(--grn);color:#166534;margin-left:4px" onclick="goGradeForClass('${c.id}')">성적표</button>
       <button class="btn bsm" style="background:#fee2e2;color:#991b1b;border:none;margin-left:4px" onclick="deleteOpenedClass('${c.id}')">삭제</button>
     </td>
-  </tr>`).join(''):'<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--ink3)">개설된 반이 없어요.</td></tr>';
+  </tr>`).join('');
+}
+/* 반관리에서 바로 그 반의 성적표로 (지난 반이면 성적이 있는 달로 맞춰 줍니다) */
+function goGradeForClass(cid){
+  const months=gradeMonthsFor(cid);
+  if(months.length) gradeMonth = months[months.length-1];
+  showAllClasses = true;
+  const btn=document.getElementById('show-all-classes-btn');
+  if(btn) btn.textContent='진행중 반만';
+  showClassSub('grade');
+  renderGradeClassTable();
+  setTimeout(()=>{
+    const row=document.querySelector('.grade-cls-row[data-cid="'+cid+'"]');
+    if(row) row.scrollIntoView({behavior:'smooth',block:'center'});
+    toggleGradeAccordion(cid);
+  }, 60);
 }
 
 function openClassStudentManage(cid){
@@ -4094,13 +4153,17 @@ function renderGradeClassTable(){
   }
   tbody.innerHTML=list.map(c=>`
     <tr class="grade-cls-row" data-cid="${c.id}" onclick="toggleGradeAccordion('${c.id}')" style="cursor:pointer">
-      <td><b style="color:var(--red)">${c.name}</b> <span id="grade-arrow-${c.id}" style="font-size:11px;color:var(--ink3);margin-left:4px">▶</span></td>
+      <td><b style="color:var(--red)">${c.name}</b>${(typeof isPastClass==='function'&&isPastClass(c))?' <span style="font-size:10px;font-weight:700;color:#92400e;background:#fef3c7;padding:2px 7px;border-radius:999px;white-space:nowrap">종료</span>':''} <span id="grade-arrow-${c.id}" style="font-size:11px;color:var(--ink3);margin-left:4px">▶</span></td>
       <td>${c.startDate||'?'} ~ ${c.endDate||'?'}</td>
       <td>${c.lectureName||'-'}</td>
       <td>${c.teacher||'-'}</td>
       <td>${(c.students||[]).length}명</td>
       <td>${(()=>{const n=gradeFilledCount(c.id);const tot=(c.students||[]).length;
-        return n?`<span style="color:#166534;font-weight:700">${n}/${tot}명</span>`:`<span style="color:var(--ink3)">미입력</span>`;})()}</td>
+        const ms=gradeMonthsFor(c.id);
+        const other=ms.filter(m=>m!==gradeMonth);
+        if(n) return `<span style="color:#166534;font-weight:700">${n}/${tot}명</span>`;
+        if(other.length) return `<span style="color:var(--ink3)">미입력</span> <span style="font-size:11px;color:#92400e">· ${other.map(m=>m.split('-')[0]+'년 '+parseInt(m.split('-')[1])+'월').join(', ')}에 성적 있음</span>`;
+        return `<span style="color:var(--ink3)">미입력</span>`;})()}</td>
     </tr>
     <tr id="grade-expand-${c.id}" style="display:none">
       <td colspan="6" style="padding:0;background:#fafafa;border-top:none">
@@ -4117,6 +4180,7 @@ function renderGradeClassTable(){
             </tr></thead>
             <tbody id="grade-student-tbody-${c.id}"></tbody>
           </table>
+          <div id="grade-months-${c.id}" style="margin-top:12px"></div>
           <div style="margin-top:10px">
             <button class="btn br bsm" onclick="saveAllScores('${c.id}')">전체 일괄 저장</button>
           </div>
@@ -4146,9 +4210,28 @@ function openGradeStudents(classId){
   toggleGradeAccordion(classId);
 }
 
+function renderGradeMonthShortcuts(cid){
+  const box=document.getElementById('grade-months-'+cid);
+  if(!box) return;
+  const ms=gradeMonthsFor(cid);
+  if(!ms.length){ box.innerHTML=''; return; }
+  const fmt=m=>{const [y,mm]=m.split('-');return y+'년 '+parseInt(mm)+'월';};
+  box.innerHTML = '<div style="font-size:12px;color:var(--ink3);margin-bottom:6px">📁 이 반의 지난 성적표</div>'
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+    + ms.map(m=>`<button class="btn bsm" style="background:${m===gradeMonth?'var(--red)':'#fff'};color:${m===gradeMonth?'#fff':'var(--ink2)'};border:1.5px solid ${m===gradeMonth?'var(--red)':'var(--line)'}" onclick="jumpGradeMonth('${m}','${cid}')">${fmt(m)}</button>`).join('')
+    + '</div>';
+}
+function jumpGradeMonth(m, cid){
+  gradeMonth = m;
+  const sel=document.getElementById('grade-month-sel');
+  if(sel) sel.value = m;
+  renderGradeClassTable();
+  setTimeout(()=>{ toggleGradeAccordion(cid); }, 40);
+}
 function renderGradeStudentTable(cls, classId){
   const cid = classId || cls.id;
   currentGradeClassId = cid;
+  renderGradeMonthShortcuts(cid);
   const tbody = document.getElementById('grade-student-tbody-'+cid);
   if(!tbody) return;
   if(!cls.students||cls.students.length===0){
@@ -5549,6 +5632,66 @@ function consultSaveEdit(sid, monthKey){
 }
 
 function _consultMonthKey(y,m){ return y+'-'+(String(m).padStart(2,'0')); }
+function _consultMonthLabel(k){ const [y,m]=k.split('-'); return y+'년 '+parseInt(m)+'월'; }
+/* 실제로 상담 기록이 들어 있는 달 (최신순) */
+function consultMonthsWithData(){
+  return Object.keys(consultData||{})
+    .filter(k=>/^\d{4}-\d{2}$/.test(k))
+    .filter(k=>Object.values(consultData[k]||{}).some(r=>r && (r.done || (r.history&&r.history.length) || r.memo || r.pmemo)))
+    .sort().reverse();
+}
+function consultCount(k){
+  return Object.values(consultData[k]||{}).filter(r=>r&&r.done).length;
+}
+/* 기록이 있는 달을 버튼으로 바로 보여 줍니다 */
+function renderConsultArchive(cur){
+  const box=document.getElementById('consult-archive');
+  if(!box) return;
+  const ms=consultMonthsWithData();
+  if(!ms.length){ box.innerHTML='<div style="font-size:12px;color:var(--ink3)">아직 저장된 상담 기록이 없어요.</div>'; return; }
+  box.innerHTML='<div style="font-size:12px;color:var(--ink3);margin-bottom:6px">📁 상담 기록이 있는 달</div>'
+    + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+    + ms.map(k=>`<button class="btn bsm" style="background:${k===cur?'var(--red)':'#fff'};color:${k===cur?'#fff':'var(--ink2)'};border:1.5px solid ${k===cur?'var(--red)':'var(--line)'}" onclick="jumpConsultMonth('${k}')">${_consultMonthLabel(k)} <b>${consultCount(k)}건</b></button>`).join('')
+    + '</div>';
+}
+function jumpConsultMonth(k){
+  const sel=document.getElementById('consult-month-sel');
+  if(sel){
+    if(![...sel.options].some(o=>o.value===k)){
+      const o=document.createElement('option'); o.value=k; o.textContent=_consultMonthLabel(k); sel.appendChild(o);
+    }
+    sel.value=k;
+  }
+  renderConsult();
+}
+/* 학생 이름으로 모든 달에서 찾기 */
+function renderConsultSearch(){
+  const box=document.getElementById('consult-search-result');
+  const q=(document.getElementById('consult-search')||{}).value||'';
+  if(!box) return;
+  const key=q.trim().toLowerCase();
+  if(!key){ box.innerHTML=''; return; }
+  const hits=[];
+  Object.keys(consultData||{}).filter(k=>/^\d{4}-\d{2}$/.test(k)).sort().reverse().forEach(k=>{
+    Object.keys(consultData[k]||{}).forEach(sid=>{
+      const r=consultData[k][sid]; if(!r) return;
+      const stu=students.find(x=>x.id===sid)||{};
+      const nm=(stu.name||sid)+' '+(stu.ename||'');
+      if(nm.toLowerCase().indexOf(key)<0) return;
+      if(!(r.done || (r.history&&r.history.length) || r.memo || r.pmemo)) return;
+      hits.push({month:k, sid, name:stu.name||sid, ename:stu.ename||'', rec:r});
+    });
+  });
+  if(!hits.length){ box.innerHTML='<div style="font-size:13px;color:var(--ink3);padding:10px 0">찾는 상담 기록이 없어요.</div>'; return; }
+  box.innerHTML='<div style="border:2px solid var(--line);border-radius:10px;overflow:hidden">'
+    + hits.map(h=>`<div style="padding:11px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap">
+        <span style="font-size:11px;font-weight:800;color:#92400e;background:#fef3c7;padding:3px 9px;border-radius:999px;white-space:nowrap">${_consultMonthLabel(h.month)}</span>
+        <b style="min-width:70px">${escHtml(h.name)}</b>
+        <span style="flex:1;min-width:200px;font-size:13px;color:var(--ink2);line-height:1.6">${escHtml((h.rec.memo||h.rec.pmemo||'(내용 없음)').slice(0,120))}</span>
+        <button class="btn bgh bsm" onclick="jumpConsultMonth('${h.month}')">그 달로 가기</button>
+      </div>`).join('')
+    + '</div>';
+}
 
 function renderConsult(){
   const sel = document.getElementById('consult-month-sel');
@@ -5556,20 +5699,22 @@ function renderConsult(){
   const summary = document.getElementById('consult-summary');
   if(!sel||!list) return;
 
-  // 월 드롭다운 생성 (최근 12개월)
+  // 월 드롭다운 — 최근 24개월 + 기록이 있는 달은 오래됐어도 반드시 포함
   const now = new Date();
-  const months = [];
-  for(let i=0;i<12;i++){
+  const keys = [];
+  for(let i=0;i<24;i++){
     const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
-    months.push({ y:d.getFullYear(), m:d.getMonth()+1 });
+    keys.push(_consultMonthKey(d.getFullYear(), d.getMonth()+1));
   }
-  if(!sel.dataset.built){
-    sel.innerHTML = months.map(({y,m})=>{
-      const k=_consultMonthKey(y,m);
-      return `<option value="${k}">${y}년 ${m}월</option>`;
-    }).join('');
-    sel.dataset.built='1';
-  }
+  consultMonthsWithData().forEach(k=>{ if(keys.indexOf(k)<0) keys.push(k); });
+  keys.sort().reverse();
+  const prev = sel.value;
+  sel.innerHTML = keys.map(k=>{
+    const n = consultCount(k);
+    return `<option value="${k}">${_consultMonthLabel(k)}${n?' · '+n+'건':''}</option>`;
+  }).join('');
+  if(prev && keys.indexOf(prev)>=0) sel.value = prev;
+  sel.dataset.built='1';
   const monthKey = sel.value || _consultMonthKey(now.getFullYear(), now.getMonth()+1);
   sel.value = monthKey;
 
@@ -5578,6 +5723,7 @@ function renderConsult(){
   const lbl = document.getElementById('consult-month-label');
   if(lbl) lbl.textContent = ky+'년 '+parseInt(km)+'월 상담 현황';
 
+  renderConsultArchive(monthKey);
   const monthData = consultData[monthKey] || {};
 
   // 반 선택 버튼
