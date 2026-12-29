@@ -1899,6 +1899,7 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   init();
   restoreLogin();
   document.body.classList.remove('wg-booting');
+  setTimeout(()=>{ try{ migrateJoinedConsults(); }catch(e){ console.warn('migrate', e); } }, 1500);
 });
 function applyRoleVisibility(){
   document.querySelectorAll('.admin-tab').forEach(el=>{
@@ -3359,6 +3360,26 @@ let _studentSub='list';
 let newConsults = JSON.parse(localStorage.getItem('wg-newconsult')||'[]');
 let editingNewConsultId = null;
 function saveNewConsults(){ localStorage.setItem('wg-newconsult', JSON.stringify(newConsults)); }
+/* 상담 상태가 '등록 완료'이면 학생 목록에 자동 등록 (이미 있으면 연결만) */
+const NC_GRADE_MAP = {'7세':'0','초1':'1','초2':'2','초3':'3','초4':'4','초5':'5','초6':'6','중1':'7','중2':'8','중3':'9','고1':'10'};
+function ensureStudentFromConsult(r){
+  if(!r || r.status!=='joined' || !r.name) return 'none';
+  if(r.studentId && students.some(s=>s.id===r.studentId)) return 'none';
+  const norm = s => String(s||'').replace(/[\s-]/g,'');
+  const dup = students.find(s => s.name===r.name && (!r.phone || !s.phone || norm(s.phone)===norm(r.phone)));
+  if(dup){ r.studentId = dup.id; return 'linked'; }
+  const st = { id:'s'+Date.now()+Math.floor(Math.random()*1000), name:r.name, ename:'', birth:'', school:r.school||'',
+    grade: NC_GRADE_MAP[r.grade]!==undefined ? NC_GRADE_MAP[r.grade] : '', phone:r.phone||'',
+    regdate:new Date().toISOString().slice(0,10), status:'active', outdate:'' };
+  students.push(st); saveStudents(); r.studentId = st.id; return 'added';
+}
+/* 앱 시작 시: 등록 완료인데 학생 목록에 없는 상담 기록을 모두 학생으로 추가 */
+function migrateJoinedConsults(){
+  let added=0, changed=false;
+  newConsults.forEach(r => { const res = ensureStudentFromConsult(r); if(res==='added') added++; if(res!=='none') changed=true; });
+  if(changed){ saveNewConsults(); if(typeof renderStudentTable==='function') renderStudentTable(); if(typeof renderNewConsultTable==='function') renderNewConsultTable(); }
+  if(added) toast('등록 완료 상담 '+added+'명을 학생 목록에 추가했어요');
+}
 const NC_STATUS = {consult:'상담중', test:'테스트 예정', hold:'보류', joined:'등록 완료', no:'미등록'};
 const NC_STATUS_STYLE = {consult:'background:#eff6ff;color:#1d4ed8', test:'background:#fef9c3;color:#854d0e', hold:'background:#f1f5f9;color:#475569', joined:'background:#dcfce7;color:#166534', no:'background:#fee2e2;color:#991b1b'};
 
@@ -3393,12 +3414,14 @@ function saveNewConsult(){
   if(!data.name){ toast('이름을 입력해 주세요'); return; }
   if(editingNewConsultId){
     const i = newConsults.findIndex(x=>x.id===editingNewConsultId);
-    if(i>=0) newConsults[i] = data;
+    if(i>=0){ if(newConsults[i].studentId) data.studentId = newConsults[i].studentId; newConsults[i] = data; }
   } else newConsults.push(data);
+  const res = ensureStudentFromConsult(data);
   saveNewConsults();
   closeModal('modal-newconsult');
   renderNewConsultTable();
-  toast('저장했어요!');
+  if(res==='added'){ renderStudentTable(); toast(data.name+' 학생을 학생 목록에 등록했어요'); }
+  else toast('저장했어요!');
 }
 
 function deleteNewConsult(id){
@@ -3415,15 +3438,12 @@ function deleteNewConsult(id){
 function registerFromConsult(id){
   const r = newConsults.find(x=>x.id===id);
   if(!r) return;
-  openStudentModal();
-  document.getElementById('s-name').value   = r.name;
-  document.getElementById('s-school').value = r.school||'';
-  document.getElementById('s-phone').value  = r.phone||'';
-  const gmap = {'7세':'0','초1':'1','초2':'2','초3':'3','초4':'4','초5':'5','초6':'6','중1':'7','중2':'8','중3':'9','고1':'10'};
-  if(gmap[r.grade]!==undefined) document.getElementById('s-grade').value = gmap[r.grade];
+  if(!confirm(r.name+' 학생을 등록 완료로 바꾸고 학생 목록에 추가할까요?')) return;
   r.status = 'joined';
+  const res = ensureStudentFromConsult(r);
   saveNewConsults();
-  toast('상담 정보를 불러왔어요. 확인 후 저장해 주세요.');
+  renderNewConsultTable(); renderStudentTable();
+  toast(res==='added' ? r.name+' 학생을 학생 목록에 등록했어요' : '이미 학생 목록에 있어 연결만 했어요');
 }
 
 function renderNewConsultTable(){
