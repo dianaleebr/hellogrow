@@ -1904,7 +1904,7 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   init();
   restoreLogin();
   document.body.classList.remove('wg-booting');
-  setTimeout(()=>{ try{ migrateJoinedConsults(); }catch(e){ console.warn('migrate', e); } }, 1500);
+  setTimeout(()=>{ try{ migrateJoinedConsults(); }catch(e){ console.warn('migrate', e); } try{ migratePersonalizeComments(); }catch(e){ console.warn('migrate comments', e); } }, 1500);
 });
 function applyRoleVisibility(){
   document.querySelectorAll('.admin-tab').forEach(el=>{
@@ -2421,6 +2421,42 @@ function getGivenName(fullName){
   }
   // Default: assume single-character surname
   return trimmed.length>=2 ? trimmed.slice(1) : trimmed;
+}
+
+/* 친근한 호칭: 성 제외 + 받침 있으면 '이' (고하준 → 하준이, 김민수 → 민수) */
+function wgFriendlyName(fullName){
+  const g = getGivenName(fullName||'') || '';
+  if(!g) return g;
+  const last = g.charCodeAt(g.length-1);
+  const hasBatchim = last>=0xAC00 && last<=0xD7A3 && ((last-0xAC00)%28)!==0;
+  return hasBatchim ? g+'이' : g;
+}
+/* 코멘트 속 "이 학생은/해당 학생은/학생은" 같은 표현을 이름으로 바꿈 (하준이는, 하준이가 …) */
+function wgPersonalizeComment(text, fullName){
+  if(!text || !fullName) return text;
+  const f = wgFriendlyName(fullName); if(!f) return text;
+  let s = String(text);
+  s = s.replace(/(이|해당|본|그)\s*학생(은|는)/g, f+'는').replace(/(이|해당|본|그)\s*학생(이|가)/g, f+'가')
+       .replace(/(이|해당|본|그)\s*학생(을|를)/g, f+'를').replace(/(이|해당|본|그)\s*학생의/g, f+'의')
+       .replace(/(이|해당|본|그)\s*학생에게/g, f+'에게').replace(/(이|해당|본|그)\s*학생도/g, f+'도')
+       .replace(/(이|해당|본|그)\s*학생(?=[\s,.!?])/g, f);
+  s = s.replace(/(^|[\s"“(])학생(은|는)(?=\s)/g, '$1'+f+'는').replace(/(^|[\s"“(])학생(이|가)(?=\s)/g, '$1'+f+'가')
+       .replace(/(^|[\s"“(])학생(을|를)(?=\s)/g, '$1'+f+'를').replace(/(^|[\s"“(])학생의(?=\s)/g, '$1'+f+'의');
+  return s;
+}
+/* 이미 저장된 담임 코멘트 일괄 수정 (1회) */
+function migratePersonalizeComments(){
+  let n=0;
+  Object.keys(gradeData||{}).forEach(cid=>{ const b=gradeData[cid]; if(!b||typeof b!=='object') return;
+    Object.keys(b).forEach(m=>{ const mb=b[m]; if(!mb||typeof mb!=='object') return;
+      Object.keys(mb).forEach(sid=>{ const gd=mb[sid]; if(!gd||!gd.comment) return;
+        const stu=students.find(s=>s.id===sid); if(!stu) return;
+        const fixed=wgPersonalizeComment(gd.comment, stu.name);
+        if(fixed!==gd.comment){ gd.comment=fixed; n++; }
+      });
+    });
+  });
+  if(n){ saveGradeData(); toast('담임 코멘트 '+n+'건의 호칭을 학생 이름으로 바꿨어요'); }
 }
 
 /* REPORT — MONTHLY AGGREGATE */
@@ -4351,7 +4387,7 @@ function saveManage(){
     attendance:v('mg-attendance'),wordtest:v('mg-wordtest'),homework:v('mg-homework'),
     mid_l:v('mg-mid-l'),mid_r:v('mg-mid-r'),mid_w:v('mg-mid-w'),mid_g:v('mg-mid-g'),
     fin_l:v('mg-fin-l'),fin_r:v('mg-fin-r'),fin_w:v('mg-fin-w'),fin_g:v('mg-fin-g'),
-    comment:document.getElementById('mg-comment').value.trim()
+    comment:wgPersonalizeComment(document.getElementById('mg-comment').value.trim(), (students.find(s=>s.id===currentManageSid)||{}).name)
   };
   saveGradeData();closeModal('modal-manage');toast('✅ 저장됐어요!');
   const cls=openedClasses.find(c=>c.id===currentGradeClassId);
@@ -4362,12 +4398,13 @@ async function polishManageComment(){
   const memo=document.getElementById('mg-comment').value.trim();
   if(!memo){toast('코멘트를 먼저 입력해 주세요');return;}
   const stu=students.find(s=>s.id===currentManageSid);
-  const givenName=stu?getGivenName(stu.name):memo;
+  const givenName=stu?getGivenName(stu.name):'';
+  const friendly=stu?wgFriendlyName(stu.name):'';
   const el=document.getElementById('mg-comment');
   el.value='AI가 다듬는 중...';
-  const p=`윌그로우어학원 영어 선생님이 학부모님께 보내는 코멘트를 작성해 주세요.\n학생 이름(이름만): ${givenName}\n선생님 메모: ${memo}\n규칙: 1.이름만 사용(성 절대 금지) 2.자연스러운 구어체 3.AI티 나지 않게 4.3~4문장 5.본문만 출력`;
+  const p=`윌그로우어학원 영어 선생님이 학부모님께 보내는 코멘트를 작성해 주세요.\n학생 이름(이름만): ${givenName}\n선생님 메모: ${memo}\n규칙: 1.학생을 부를 때는 반드시 "${friendly}" 라고 친근하게 부를 것 (예: "${friendly}는 …", "${friendly}가 …"). 성은 절대 붙이지 말고 "이 학생", "학생", "아이" 같은 표현도 쓰지 말 것 2.자연스러운 구어체 3.AI티 나지 않게 4.3~4문장 5.본문만 출력`;
   try{
-    el.value=await wgAiComplete(p,600);
+    el.value=wgPersonalizeComment(await wgAiComplete(p,600), stu?stu.name:'');
   }catch(e){ el.value=memo; wgAiToastError(e); }
 }
 
