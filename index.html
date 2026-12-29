@@ -850,7 +850,7 @@ input:focus,select:focus,textarea:focus,.fm-inp:focus{background:#fff!important;
         <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <span><span class="t">학습 Drill</span><span class="s" style="display:block">반복 학습 훈련</span></span>
       </a>
-      <a class="start-card" id="start-naesin" href="https://dianaleebr.github.io/willgrow-naesin/">
+      <a class="start-card" id="start-naesin" href="https://dianaleebr.github.io/willgrow-naesin/" onclick="return wgOpenNaesin(event)">
         <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
         <span><span class="t">내신마스터</span><span class="s" style="display:block">중등 내신 대비</span></span>
       </a>
@@ -1382,6 +1382,20 @@ input:focus,select:focus,textarea:focus,.fm-inp:focus{background:#fff!important;
             style="flex:1;font-family:inherit;font-size:13px;padding:8px;border:1px solid var(--line)">
           <button onclick="changePw('teacher')"
             style="padding:8px 16px;background:var(--red);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">변경</button>
+        </div>
+      </div>
+      <div style="background:#f9f9f9;border:1px solid var(--line);padding:16px">
+        <div style="font-size:12px;font-weight:700;color:var(--ink2);margin-bottom:4px">내신마스터 자동 로그인 (이 컴퓨터에서만)</div>
+        <div style="font-size:11px;color:var(--ink3);margin-bottom:10px;line-height:1.5">내신마스터 선생님 계정을 이 컴퓨터에 저장해 두면, 통합 메뉴에서 내신마스터를 누를 때 로그인 화면 없이 바로 열려요. 다른 컴퓨터와는 공유되지 않으니 교실 컴퓨터마다 한 번씩 저장해 주세요.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input id="naesin-id" type="text" placeholder="아이디" autocomplete="off"
+            style="flex:1;min-width:120px;font-family:inherit;font-size:13px;padding:8px;border:1px solid var(--line)">
+          <input id="naesin-pw" type="password" placeholder="비밀번호" autocomplete="new-password"
+            style="flex:1;min-width:120px;font-family:inherit;font-size:13px;padding:8px;border:1px solid var(--line)">
+          <button onclick="saveNaesinCred()"
+            style="padding:8px 16px;background:var(--red);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">저장</button>
+          <button onclick="clearNaesinCred()"
+            style="padding:8px 12px;background:#fff;color:var(--ink2);border:1px solid var(--line);font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap">지우기</button>
         </div>
       </div>
     </div>
@@ -3301,7 +3315,7 @@ function goSection(sec){
     openedClasses = JSON.parse(localStorage.getItem('wg-openedclasses')||'[]');
     renderAtt();
   }
-  if(sec==='settings'){renderClsSettings(); if(typeof loadAiEndpointUI==='function') loadAiEndpointUI();}
+  if(sec==='settings'){renderClsSettings(); if(typeof loadAiEndpointUI==='function') loadAiEndpointUI(); if(typeof loadNaesinCredForm==='function') loadNaesinCredForm();}
   if(sec==='teacheropen')renderTeacherOpen();
 }
 
@@ -4735,6 +4749,29 @@ function init(){
   populateStampSel();renderClsSettings();renderTeacherOpen();
   goSection('home');
   updateTbLevelOptions();
+}
+/* ══ 내신마스터 자동 로그인 (통합 메뉴 → 내신마스터) — 이 기기에만 저장, 클라우드 동기화 안 함 ══ */
+const WG_NAESIN_URL = 'https://dianaleebr.github.io/willgrow-naesin/';
+const WG_NAESIN_KEY = 'naesin-autologin';   // wg- 접두사를 쓰지 않아 Firebase 동기화 대상에서 제외
+function wgNaesinCred(){ try{ const c=JSON.parse(localStorage.getItem(WG_NAESIN_KEY)||'null'); return (c&&c.u&&c.p)?c:null; }catch(e){ return null; } }
+function saveNaesinCred(){
+  const u=(document.getElementById('naesin-id')?.value||'').trim();
+  const p=(document.getElementById('naesin-pw')?.value||'');
+  if(!u||!p){ toast('아이디와 비밀번호를 모두 입력해 주세요'); return; }
+  _origLsSetItem.call(localStorage, WG_NAESIN_KEY, JSON.stringify({u,p}));
+  toast('이 컴퓨터에 저장했어요. 이제 내신마스터가 바로 열려요');
+}
+function clearNaesinCred(){ localStorage.removeItem(WG_NAESIN_KEY); loadNaesinCredForm(); toast('지웠어요'); }
+function loadNaesinCredForm(){
+  const c=wgNaesinCred(); const a=document.getElementById('naesin-id'), b=document.getElementById('naesin-pw');
+  if(a) a.value=c?c.u:''; if(b) b.value=c?c.p:'';
+}
+function wgOpenNaesin(ev){
+  if(ev) ev.preventDefault();
+  const c=wgNaesinCred();
+  if(c){ try{ sessionStorage.setItem('wg_naesin_sso', JSON.stringify({u:c.u, p:c.p, t:Date.now()})); }catch(e){} }
+  location.href = WG_NAESIN_URL;
+  return false;
 }
 /* ══ 비밀번호 변경 ══ */
 let PW_DIRECTOR_CUR = localStorage.getItem('wg-pw-director') || PW_DIRECTOR;
